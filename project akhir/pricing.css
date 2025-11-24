@@ -1,0 +1,702 @@
+/* --- General Setup --- */
+body {
+    background-color: #0d0d0d;
+    /* Background Hitam Gelap */
+    font-family: Arial, sans-serif;
+    color: #f0f0f0;
+    margin: 0;
+}
+
+:root{
+  --bg-image: url('https://picsum.photos/1600/900');
+  --dark: rgba(8,8,10,0.7);
+  --card-bg: rgba(12,12,14,0.55);
+  --gold: #b98a4a;
+  --gold-strong: #d3a85b;
+  --muted: rgba(255,255,255,0.65);
+  --glass-border: rgba(185,138,74,0.9);
+  --card-radius: 10px;
+  --max-width: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#fff;
+  background-color:#050505;
+  background-image: var(--bg-image);
+  background-size:cover;
+  background-position:center center;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+/* overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg, rgba(4,4,6,0.65), rgba(2,2,3,0.8));
+  backdrop-filter: blur(6px) saturate(120%);
+  z-index:0;
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  text-align:center;
+}
+
+h1.title{
+  margin:0 0 28px 0;
+  font-weight:600;
+  letter-spacing:2px;
+  color:#fff;
+  font-size:34px;
+}
+
+h1.title::after{
+  content:'';
+  display:block;
+  width:84px;
+  height:1px;
+  margin:12px auto 0;
+  background:linear-gradient(90deg, var(--gold), transparent 70%);
+  opacity:0.95;
+}
+
+p.lead{
+  margin:8px 0 28px 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:18px 20px;
+  padding:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+}
+
+.card{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 120px;
+  gap:14px;
+  align-items:center;
+  padding:18px;
+  background:linear-gradient(180deg, rgba(10,10,12,0.45), rgba(6,6,8,0.35));
+  border-radius:var(--card-radius);
+  border:1px solid rgba(255,255,255,0.03);
+  transition:transform .28s, box-shadow .28s, border-color .2s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 14px 40px rgba(0,0,0,0.6), 0 0 18px rgba(185,138,74,0.08);
+  border-color:var(--glass-border);
+}
+
+.meta{display:flex; gap:12px; align-items:flex-start}
+
+.icon{
+  width:52px;
+  height:52px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.02);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold-strong);
+  font-size:20px;
+}
+
+.info{text-align:left}
+
+.info h3{margin:0; font-size:16px; color:#fff}
+.info p{margin:6px 0 0; font-size:13px; color:var(--muted)}
+
+.price-box{
+  width:118px;
+  border-radius:8px;
+  background:rgba(10,10,12,0.55);
+  border:1px solid var(--glass-border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 10px;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+
+.price-box small{font-size:11px; color:var(--muted)}
+.price-amount{font-size:20px; margin-top:6px; color:#fff}
+.muted-note{font-size:12px; color:var(--muted); margin-top:8px}
+
+.badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:linear-gradient(180deg,var(--gold), var(--gold-strong));
+  color:#111;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* responsive */
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .card{grid-template-columns:1fr 110px}
+}
+
+@media (max-width:420px){
+  h1.title{font-size:24px}
+  .icon{width:46px;height:46px;font-size:18px}
+  .price-box{width:100px}
+}
+
+.service-section {
+    /* Gunakan gambar latar yang buram dan gelap seperti contoh */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://www.capellis.com/assets/images/hero-slider-2.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+    /* Padding atas dan bawah */
+    color: #fff;
+    /* Teks putih */
+    position: relative;
+    /* Tambahkan efek gelap pada bagian bawah (opsional, untuk memperjelas teks bawah) */
+    box-shadow: inset 0 -100px 50px rgba(0, 0, 0, 0.8);
+}
+
+.service-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Styling Teks Utama di Atas */
+.service-main-text {
+    font-size: 2.5em;
+    /* Ukuran teks besar */
+    font-weight: 300;
+    /* Sedikit tipis, bukan Bold */
+    margin-bottom: 60px;
+    line-height: 1.4;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    /* Bayangan teks agar lebih jelas */
+}
+
+/* Container untuk Kartu Layanan (Menggunakan Flexbox) */
+.service-cards {
+    display: flex;
+    gap: 20px;
+    /* Jarak antar kartu */
+    justify-content: center;
+    align-items: stretch;
+    /* Agar tinggi kartu sama */
+}
+
+/* Styling untuk Setiap Kartu */
+.service-card {
+    flex: 1;
+    /* Agar setiap kartu memiliki lebar yang sama */
+    max-width: 380px;
+    position: relative;
+    overflow: hidden;
+    /* Penting untuk gambar */
+    border-radius: 4px;
+    /* Sudut sedikit melengkung (opsional) */
+    cursor: pointer;
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Memastikan gambar menutupi seluruh area */
+    display: block;
+    filter: brightness(0.9);
+    /* Sedikit gelap pada gambar dasar */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Efek hover (opsional) */
+.service-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Overlay/Lapisan Teks di Bawah Gambar */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    text-align: left;
+    /* Gradient hitam transparan dari bawah ke atas */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+    color: #fff;
+    /* Gunakan warna sofa/latar yang gelap pada bagian paling bawah */
+    border-bottom: 5px solid rgba(139, 69, 19, 0.8);
+    /* Coklat tua */
+    min-height: 120px;
+    /* Tinggi minimum overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    /* Tebal */
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+}
+
+.card-description {
+    font-size: 0.9em;
+    font-weight: 300;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Media Query untuk Responsif (Mobile) */
+@media (max-width: 768px) {
+    .service-cards {
+        flex-direction: column;
+        /* Kartu disusun vertikal di layar kecil */
+    }
+
+    .service-main-text {
+        font-size: 2em;
+    }
+
+    .service-card {
+        max-width: 100%;
+    }
+
+    .service-section {
+        padding: 40px 0;
+    }
+}
+
+/* Styling Dasar */
+.service-section-dark {
+    background-color: #000;
+    color: #fff;
+    padding: 80px 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    /* Penting untuk carousel */
+}
+
+.service-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+}
+
+/* Kolom Teks Layanan (Kiri) */
+.service-text-column {
+    flex: 1;
+    min-width: 450px;
+}
+
+.service-main-title {
+    font-size: 3em;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.service-tagline {
+    font-size: 0.9em;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #aaa;
+    /* Warna abu-abu yang lebih lembut */
+}
+
+/* Tombol Buat Janji Temu */
+.appointment-button {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #ff0000;
+    /* Garis Merah */
+    color: #ff0000;
+    /* Teks Merah */
+    background-color: transparent;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+    float: right;
+    /* Posisikan ke kanan */
+    margin-top: -80px;
+    /* Geser ke atas sejajar dengan judul */
+}
+
+.appointment-button:hover {
+    background-color: #ff0000;
+    color: #000;
+}
+
+.arrow-icon {
+    font-size: 0.8em;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Daftar Layanan */
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 60px;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.service-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #ff0000;
+    /* Latar Belakang Merah untuk Ikon */
+    mask-size: 80%;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: 80%;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    margin-right: 15px;
+}
+
+/* Masking Ikon (menggunakan ikon Font Awesome atau SVG jika ada,
+   tapi untuk contoh ini kita gunakan masking sederhana dengan warna solid) */
+.scissors {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M470.8 19.3L506.7 55.1c4.5 4.5 7 10.6 7 17V175c0 10.2-4.8 19.8-12.9 25.8L389 270.9c25.4 7.2 45.4 28.5 50.8 54.3L571 356.1c-13.7 41.5-51.4 71.9-97 73.9V496c0 8.8-7.2 16-16 16s-16-7.2-16-16V430c-26.6-4-48-26.1-50.7-53.1L320 376c0-8.8 7.2-16 16-16h48V256c0-4.7 1.3-9.3 3.7-13.4L452.9 160h-7.7c-2.2 0-4.4-.7-6.2-2.1L320 73.4V16c0-8.8-7.2-16-16-16H16C7.2 0 0 7.2 0 16v80c0 8.8 7.2 16 16 16H80v64H16c-8.8 0-16 7.2-16 16v80c0 8.8 7.2 16 16 16H80v64H16c-8.8 0-16 7.2-16 16v80c0 8.8 7.2 16 16 16H320c8.8 0 16-7.2 16-16V336c0-8.8-7.2-16-16-16H272V256c0-4.7-1.3-9.3-3.7-13.4L123.1 160h136.1l42.4-33.9c1.9-1.5 4-2.1 6.2-2.1h7.7L463 94.6V64.8L436.7 38.5c-4.5-4.5-7-10.6-7-17V16c0-8.8 7.2-16 16-16h25.1c6.4 0 12.5 2.5 17 7z"/></svg>');
+}
+
+.razor {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M495.9 144.1c-4.7-4.7-12.3-4.7-17 0L428 195.9c-27.9-10.9-57.9-15.9-88-15.9H96c-13.3 0-24 10.7-24 24V256H16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16H72v56c0 13.3 10.7 24 24 24H340c30.1 0 60.1-5 88-15.9l50.9 50.9c4.7 4.7 12.3 4.7 17 0l16-16c4.7-4.7 4.7-12.3 0-17L370.8 300.9c6.6-8.9 10.7-19.5 10.7-31.1v-8c0-11.6-4.1-22.2-10.7-31.1L511.9 160.1c4.7-4.7 4.7-12.3 0-17l-16-16zM320 224h16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H320V224zm-64 0h16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H256V224zm-64 0h16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H192V224zm-64 0h16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H128V224z"/></svg>');
+}
+
+.beard {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224 256c-13.3 0-24-10.7-24-24V128H48c-13.3 0-24-10.7-24-24s10.7-24 24-24H200V48c0-13.3 10.7-24 24-24s24 10.7 24 24V80H400c13.3 0 24 10.7 24 24s-10.7 24-24 24H248V232c0 13.3-10.7 24-24 24zM24 352c0-13.3-10.7-24-24-24s-24 10.7-24 24v80c0 13.3 10.7 24 24 24s24-10.7 24-24V352zm400 0c0-13.3 10.7-24 24-24s24 10.7 24 24v80c0 13.3-10.7 24-24 24s-24-10.7-24-24V352zM416 336c-13.3 0-24 10.7-24 24v80c0 13.3 10.7 24 24 24s24-10.7 24-24V360c0-13.3-10.7-24-24-24zM32 360v80c0 13.3 10.7 24 24 24s24-10.7 24-24V360c0-13.3-10.7-24-24-24s-24 10.7-24 24zM224 288c-13.3 0-24 10.7-24 24v160c0 13.3 10.7 24 24 24s24-10.7 24-24V312c0-13.3-10.7-24-24-24z"/></svg>');
+}
+
+.mustache {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M432 352h-224c-11.5 0-21.4-8.1-23.6-19.3L160 256h-23.7C105.7 296.3 64 336 64 352c0 35.3 48.5 64 108 64h30.8l.5 2.1c16.3 68.2 65.3 118.9 157.9 119.8 91.1 .9 139.7-47 157.9-119.8l.5-2.1H468c59.5 0 108-28.7 108-64 0-16-41.7-55.7-72.3-96H480l-24.4 76.7c-2.2 11.2-12.1 19.3-23.6 19.3zm-32-192c0 26.5 21.5 48 48 48s48-21.5 48-48c0-8.2-2-15.8-5.7-22.7l46.7-55.9C552.1 40.5 540.3 0 480 0c-44.1 0-80 35.9-80 80v80zM208 80c0-44.1-35.9-80-80-80C71.7 0 60 40.5 61 74.3l46.7 55.9c-3.7 6.9-5.7 14.5-5.7 22.7 0 26.5 21.5 48 48 48s48-21.5 48-48V80z"/></svg>');
+}
+
+
+.service-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.service-description {
+    font-size: 0.85em;
+    color: #ccc;
+    margin-top: 5px;
+}
+
+/* Kolom Foto (Kanan) - Carousel */
+.service-photo-carousel {
+    flex: 1;
+    position: relative;
+    max-width: 50%;
+    /* Efek 3D/Miring seperti di gambar */
+    transform: rotateY(15deg);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    height: 600px;
+    /* Tinggi tetap untuk carousel */
+    overflow: hidden;
+    /* Tambahkan bayangan untuk efek 3D */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-track {
+    display: flex;
+    width: 300%;
+    /* Lebar 3x slide */
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    width: calc(100% / 3);
+    /* Setiap slide 1/3 dari track */
+    height: 100%;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Media Query untuk Mobile */
+@media (max-width: 992px) {
+    .service-content-wrapper {
+        flex-direction: column;
+    }
+
+    .service-text-column {
+        min-width: 100%;
+    }
+
+    .appointment-button {
+        float: none;
+        margin: 20px auto 0;
+    }
+
+    .service-photo-carousel {
+        margin-top: 40px;
+        max-width: 100%;
+        height: 350px;
+        transform: none;
+        /* Hilangkan efek 3D di mobile */
+    }
+}
+
+/* Container Utama dan Latar Belakang */
+.header-lg-section {
+    background-color: #000;
+    /* Latar belakang Hitam Solid */
+    color: #fff;
+    /* Teks default Putih */
+    padding: 80px 0;
+    font-family: Arial, sans-serif;
+}
+
+.header-lg-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: flex-start;
+    /* Sejajarkan ke atas */
+}
+
+/* Kolom Kiri: Wrapper Kotak Waktu */
+.timing-box-wrapper {
+    flex-shrink: 0;
+    width: 400px;
+    /* Lebar tetap untuk kotak waktu */
+    height: 500px;
+    /* Tinggi agar sesuai dengan konten kanan */
+    position: relative;
+    /* Gunakan gambar latar belakang/overlay untuk efek visual yang kompleks */
+    background-image: url('https://www.capellis.com/assets/images/hero-slider-2.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Kotak Waktu/Timing */
+.timing-box {
+    position: relative;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 75%;
+    /* Lebar kotak timing di dalam wrapper */
+    padding: 30px 20px;
+    background-color: rgba(255, 0, 0, 0.95);
+    /* Kotak Merah Transparan */
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5);
+    /* Bayangan */
+    margin-left: 25px;
+}
+
+.timing-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.timing-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 10px;
+    color: #fff;
+}
+
+.cross-icon {
+    font-size: 0.8em;
+    color: #fff;
+}
+
+.timing-detail {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.timing-day {
+    font-weight: bold;
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.timing-time {
+    font-size: 1.4em;
+    font-weight: 300;
+    margin: 5px 0 0 0;
+}
+
+.timing-separator {
+    height: 1px;
+    width: 60%;
+    background-color: rgba(255, 255, 255, 0.4);
+    margin: 15px auto;
+}
+
+.closed {
+    color: #333;
+    /* Warna abu-abu gelap untuk "Closed" */
+}
+
+.timing-contact {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.timing-contact p {
+    margin: 5px 0;
+    font-size: 0.8em;
+}
+
+/* Kolom Kanan: Teks Pengalaman */
+.experience-content {
+    flex-grow: 1;
+    padding-top: 50px;
+    /* Jarak agar sejajar dengan bagian atas kotak waktu */
+    padding-left: 20px;
+    position: relative;
+}
+
+.sub-heading {
+    color: #ff0000;
+    /* Merah untuk teks kecil */
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.main-heading {
+    font-size: 2.5em;
+    font-weight: 900;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.body-text {
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #ccc;
+    /* Abu-abu terang untuk badan teks */
+    max-width: 65%;
+    /* Agar teks tidak terlalu lebar */
+}
+
+/* Tombol Read More */
+.read-more-button {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 2px solid #ff0000;
+    color: #ff0000;
+    background-color: transparent;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.read-more-button:hover {
+    background-color: #ff0000;
+    color: #000;
+}
+
+/* Placeholder Sikat Cukur */
+.shaving-brush-placeholder {
+    position: absolute;
+    right: 0;
+    bottom: 50px;
+    width: 150px;
+    height: 150px;
+    /* Ganti background dengan URL gambar sikat cukur Anda */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Jika Anda menggunakan Image Tag di HTML, CSS ini dapat dihilangkan dan ganti dengan styling <img> */
+}
+
+/* Media Query untuk Responsif */
+@media (max-width: 992px) {
+    .header-lg-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .timing-box-wrapper {
+        width: 100%;
+        height: 400px;
+    }
+
+    .timing-box {
+        width: 85%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .experience-content {
+        padding-top: 20px;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .body-text {
+        max-width: 100%;
+    }
+
+    .shaving-brush-placeholder {
+        display: none;
+        /* Sembunyikan sikat di mobile */
+    }
+}

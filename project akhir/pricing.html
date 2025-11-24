@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pricing — Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg-dark: #0b0b0b;
+      --panel-bg: rgba(11,11,11,0.48);
+      --gold: #b78b49;
+      --gold-strong: #caa86a;
+      --muted: rgba(255,255,255,0.65);
+      --card-bg: rgba(255,255,255,0.02);
+      --glass: rgba(255,255,255,0.03);
+      --border: rgba(202,168,106,0.18);
+      --accent-border: rgba(202,168,106,0.65);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:#000;
+      color:#fff;
+    }
+
+    /* Background image with dark overlay and blur similar to the reference */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:60px 24px;
+      box-sizing:border-box;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background-image: url('https://picsum.photos/1600/900?blur=2');
+      background-size:cover;
+      background-position:center;
+      filter:brightness(.22) saturate(.8) contrast(.9) blur(2px);
+      z-index:0;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(8,8,8,0.45) 0%, rgba(4,4,4,0.65) 100%);
+      z-index:1;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:1180px;
+      margin:0 auto;
+      color:var(--muted);
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:34px;
+    }
+
+    .title h2{
+      margin:0;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      font-size:34px;
+      text-shadow:0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .title p{
+      margin:8px 0 0 0;
+      color:rgba(255,255,255,0.45);
+      font-size:13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px 18px;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      padding:20px;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      min-height:96px;
+      box-sizing:border-box;
+      position:relative;
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:var(--accent-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .card .left{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      flex:1 1 auto;
+    }
+
+    .icon-wrap{
+      width:46px;
+      height:46px;
+      min-width:46px;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--gold-strong);
+      font-size:18px;
+    }
+
+    .meta{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .meta .name{
+      font-weight:600;
+      color:#fff;
+      letter-spacing:0.2px;
+      font-size:15px;
+    }
+
+    .meta .desc{
+      margin:0;
+      color:rgba(255,255,255,0.45);
+      font-size:13px;
+      max-width:580px;
+      line-height:1.25;
+    }
+
+    .price-box{
+      min-width:88px;
+      max-width:110px;
+      text-align:right;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:6px;
+    }
+
+    .price{
+      background:rgba(0,0,0,0.38);
+      border:1px solid rgba(255,255,255,0.03);
+      padding:8px 10px;
+      border-radius:6px;
+      color:var(--gold-strong);
+      font-weight:700;
+      font-size:14px;
+      min-width:72px;
+      box-shadow: inset 0 -6px 20px rgba(0,0,0,0.4);
+    }
+
+    .sub{
+      font-size:12px;
+      color:rgba(255,255,255,0.45);
+    }
+
+    .badge{
+      position:absolute;
+      right:16px;
+      top:12px;
+      background:transparent;
+      color:var(--gold-strong);
+      border:1px solid rgba(202,168,106,0.15);
+      padding:6px 8px;
+      font-size:12px;
+      border-radius:6px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* specific small badge variant used on some cards */
+    .badge.solid{
+      background: linear-gradient(180deg, rgba(202,168,106,0.12), rgba(202,168,106,0.06));
+      border-color: rgba(202,168,106,0.35);
+      color: #111;
+      font-weight:700;
+    }
+
+    /* Slightly different card that has the small label inline left */
+    .label-left{
+      background:rgba(202,168,106,0.06);
+      color:var(--gold-strong);
+      padding:6px 8px;
+      border-radius:6px;
+      border:1px solid rgba(202,168,106,0.12);
+      font-weight:600;
+      font-size:12px;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr;}
+      .wrap{padding:0 18px}
+      .card{padding:16px}
+      .badge{display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <main class="hero" role="main" aria-label="Pricing showcase background">
+    <div class="wrap">
+      <header class="title">
+        <h2>Our Pricing</h2>
+        <p>Choose a service that fits your style — transparent pricing with optional discounts.</p>
+      </header>
+
+      <section class="grid" aria-label="Pricing options">
+
+        <article class="card" aria-labelledby="p1">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-cut"></i></div>
+            <div class="meta">
+              <div id="p1" class="name">Classic Hair Cut</div>
+              <p class="desc">A timeless cut tailored to your face shape. Includes a warm towel and light styling.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">From</div>
+          </div>
+          <div class="badge">10% OFF</div>
+        </article>
+
+        <article class="card" aria-labelledby="p2">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-spray-can"></i></div>
+            <div class="meta">
+              <div id="p2" class="name">Beard Shave</div>
+              <p class="desc">Precision straight-razor finish for a clean, defined look — finished with nourishing oil.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">Flat rate</div>
+          </div>
+          <div class="badge solid">35% OFF</div>
+        </article>
+
+        <article class="card" aria-labelledby="p3">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-scissors"></i></div>
+            <div class="meta">
+              <div id="p3" class="name">Comb-Over</div>
+              <p class="desc">A contemporary comb-over with tapered sides. Styled to stay put with a matte finish product.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">Standard</div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="p4">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-magic"></i></div>
+            <div class="meta">
+              <div id="p4" class="name">Make-up</div>
+              <p class="desc">Professional make-up for events: long-lasting, natural finish with contouring included.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">Per session</div>
+          </div>
+          <div class="badge">25% OFF</div>
+        </article>
+
+        <article class="card" aria-labelledby="p5">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-mitten"></i></div>
+            <div class="meta">
+              <div id="p5" class="name">Upper Cut</div>
+              <p class="desc">High-energy styling with volume and shape — finished with a textured, long-lasting hold.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">From</div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="p6">
+          <div class="left">
+            <div class="icon-wrap" aria-hidden="true"><i class="fas fa-spa"></i></div>
+            <div class="meta">
+              <div id="p6" class="name">Makeover</div>
+              <p class="desc">Complete head-to-toe styling session with consultation. Includes grooming and product recommendations.</p>
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price">$12</div>
+            <div class="sub">set price</div>
+          </div>
+          <div class="badge solid">Best Seller</div>
+        </article>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Small enhancement: show a subtle pulse on sold badges on load
+    document.addEventListener('DOMContentLoaded', function(){
+      const badges = document.querySelectorAll('.badge.solid');
+      badges.forEach(b => {
+        b.animate([
+          { transform: 'translateY(0) scale(1)', opacity: 1 },
+          { transform: 'translateY(-2px) scale(1.02)', opacity: .96 },
+          { transform: 'translateY(0) scale(1)', opacity: 1 }
+        ], { duration: 1600, iterations: Infinity, easing: 'ease-in-out' });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+                        <!-- <section class="service-section">
+                            <div class="service-container">
+                                <h2 class="service-main-text">
+                                    Datang untuk potong rambut, keluar dengan penampilan terbaikmu
+                                </h2>
+                    
+                                <div class="service-cards">
+                    
+                                    <div class="service-card">
+                                        <img src="https://www.capellis.com/assets/images/img-1.jpg"
+                                            alt="Area pencucian rambut dan kursi potong">
+                                        <div class="card-overlay">
+                                            <h3 class="card-title">Perawatan lengkap</h3>
+                                            <p class="card-description">
+                                                Potong rambut, cukur, pijat kulit kepala, dan banyak lagi.
+                                            </p>
+                                        </div>
+                                    </div>
+                    
+                                    <div class="service-card">
+                                        <img src="https://www.capellis.com/assets/images/img-2.jpg" alt="Area lounge dengan sofa dan meja">
+                                        <div class="card-overlay">
+                                            <h3 class="card-title">Pemesanan mudah</h3>
+                                            <p class="card-description">
+                                                Penjadwalan mudah secara daring atau dengan aplikasi Capelli.
+                                            </p>
+                                        </div>
+                                    </div>
+                    
+                                    <div class="service-card">
+                                        <img src="https://www.capellis.com/assets/images/img-3.jpg" alt="Rak buku dan rak pajangan">
+                                        <div class="card-overlay">
+                                            <h3 class="card-title">Suasana profesional</h3>
+                                            <p class="card-description">
+                                                Tenang saja, baca berita bisnis, atau tonton pertandingannya.
+                                            </p>
+                                        </div>
+                                    </div>
+                    
+                                </div>
+                            </div>
+                        </section> -->
