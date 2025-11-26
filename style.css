@@ -50,6 +50,7 @@ body {
 
 .logo span {
   color: #d80024;
+  padding-left: 10px;
 }
 
 .nav-links {
@@ -128,476 +129,405 @@ body {
   box-shadow: 0 0 15px #bb001f;
 }
 
-/* === ABOUT SECTION === */
-.about-section {
-  padding: 100px 80px;
+#about {
+  background: #1c1b1b;
+  padding: 100px 0;
   display: flex;
   justify-content: center;
-  align-items: center;
-  background: #111;
-  gap: 50px;
-  opacity: 0;
-  transform: translateY(80px);
-  transition: all 0.9s ease-in-out;
 }
 
 .about-container {
+  width: 85%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  align-items: center;
+  gap: 70px;
+}
+
+/* LEFT RED CARD */
+.about-card {
+  width: 380px;
+  height: 500px;
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+/* BACKGROUND IMAGE BESAR */
+.about-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('unnamed\ \(2\).png') center/cover no-repeat;
+  filter: brightness(0.6);
+  
+  /* Zoom lebih besar dari kotaknya */
+  transform: scale(1.25);  
+}
+
+.about-card-overlay {
+  position: relative;
+  z-index: 2;
+  height: 80%;
+  padding: 35px;
+  background: rgba(200, 0, 0, 0.78);   /* warna merah transparan */
+  /* backdrop-filter: blur(2px);
+  color: white; */
+  margin-inline: 40px;
+  margin-block: 40px;
+
+}
+
+/* BLOCK INFO */
+.card-title {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.info-block {
+  margin-bottom: 25px;
+}
+
+.info-day {
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+}
+
+.info-time {
+  margin-top: 5px;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+}
+
+/* DIVIDER GARIS PEMBATAS */
+.divider {
   width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+  margin: 25px 0;
 }
 
-.about-left {
-  flex: 1;
-  min-width: 300px;
-  animation: slideInLeft 1s ease forwards;
+/* LOCATION */
+.info-location {
+  font-size: 13px;
+  opacity: 0.9;
+  display: flex;
+  justify-content: center;
+  margin-block: 8px;
 }
 
-.about-left h2 {
-  font-size: 2rem;
+/* RIGHT TEXT */
+.about-text {
+  width: 55%;
+  color: #ddd;
+  font-family: 'Poppins', sans-serif;
+}
+
+.legend {
+  color: #ff2b2b;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.about-title {
+  color: white;
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+  color: #cfcfcf;
+}
+
+/* BUTTON */
+.read-more {
+  margin-top: 15px;
+  padding: 12px 24px;
+  border: none;
+  background: #970000;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.read-more:hover {
+  background: #c81010;
+}
+
+/* ================================
+   SERVICE SECTION (100% Like Image)
+=================================== */
+
+.service-section {
+  width: 100%;
+  background: #111; 
+  padding: 60px 0 80px;
+  color: #fff;
+  position: relative;
+  position: relative;
+  background: url("unnamed\ \(2\)\ -\ Copy.png") center/cover no-repeat;
+}
+
+.service-container {
+  position: relative;
+  z-index: 2;
+}
+
+.service-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+.service-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ======= Title ======= */
+.service-main-text {
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 50px;
+  color: #e5e5e5;
+  letter-spacing: 0.5px;
+}
+
+/* ======= Card Wrapper ======= */
+.service-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* ======= Individual Card ======= */
+.service-card {
+  width: 100%;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* ======= The IMAGE ======= */
+.service-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== BORDER MERAH ATAS — MIRIP GAMBAR */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(to right, #a20000, #900000);
+  box-shadow: 0 0 12px #ff0000;
+}
+
+/* ===== Overlay dengan teks ===== */
+.card-overlay {
+  padding-block: 8px;
+  padding-inline: 10px;
+  text-align: left;
+  background: transparent;
+}
+
+/* ===== Judul ===== */
+.card-title {
+  font-size: 17px;
+  margin-bottom: 5px;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ===== Deskripsi ===== */
+.card-description {
+  font-size: 14px;
+  color: #cfcfcf;
   line-height: 1.4;
 }
 
-.btn-show {
-  margin-top: 20px;
-  background: #d90429;
-  border: none;
-  color: white;
-  padding: 12px 25px;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-show:hover {
-  background: #ff1e56;
-  transform: scale(1.05);
-}
-
-.about-right {
-  flex: 1;
-  min-width: 300px;
-  animation: slideInRight 1s ease forwards;
-}
-
-.about-stats {
-  display: flex;
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.stat-box {
-  background: #1a1a1a;
-  padding: 20px;
-  border-radius: 10px;
-  border-left: 4px solid #d90429;
-  transition: 0.3s;
-}
-
-.stat-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px rgba(217, 4, 41, 0.3);
-}
-
-/* ============================
-   TIME SECTION (Luxury Red/Black)
-===============================*/
-
-.time-section {
-  background: #160a0a;
-  padding: 100px 5%;
-  position: relative;
-  color: #fff;
-  overflow: hidden;
-  font-family: "Poppins", sans-serif;
-}
-
-/* Background garis gelap ala barbershop */
-.time-section::before {
+/* ===== Garis Merah Bawah ===== */
+.service-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg,
-      rgba(0, 0, 0, 0.15) 0,
-      rgba(0, 0, 0, 0.15) 4px,
-      transparent 4px,
-      transparent 140px);
-  opacity: .20;
-  pointer-events: none;
-}
-
-.time-title {
-  font-size: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: bold;
-  color: #fff;
-  margin-bottom: 60px;
-  text-align: center;
-  position: relative;
-}
-
-/* Garis bawah merah */
-.time-title::after {
-  content: "";
-  display: block;
-  width: 80px;
+  bottom: 0;
+  left: 0;
   height: 3px;
-  background: red;
-  margin: 12px auto 0;
+  width: 100%;
+  background: #ff0000;
+  box-shadow: 0 0 8px #ff0000;
 }
 
-.time-container {
-  display: flex;
-  justify-content: center;
-  gap: 120px;
-  flex-wrap: wrap;
-}
-
-.time-column {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  min-width: 260px;
-}
-
-.time-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #e6e6e6;
-  border-bottom: 1px solid rgba(255, 0, 0, 0.25);
-  transition: 0.3s ease;
-}
-
-/* Hover elegan */
-.time-item:hover {
-  color: #ff4d4d;
-  transform: translateX(5px);
-}
-
-/* ============================
-   ANIMATION
-===============================*/
-
-@keyframes fadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
+/* ===== Responsive (HP) ===== */
+@media (max-width: 768px) {
+  .service-cards {
+    flex-direction: column;
+    gap: 35px;
   }
 
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  .service-main-text {
+    font-size: 20px;
+    margin-bottom: 35px;
   }
 }
 
-@keyframes slideLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideRight {
-  0% {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Apply animation */
-.time-title {
-  animation: fadeUp 1s ease forwards;
-}
-
-.animate-left {
-  animation: slideLeft 1.3s ease forwards;
-}
-
-.animate-right {
-  animation: slideRight 1.3s ease forwards;
-}
-
-/* === SERVICES === */
-#services {
-  background: #0e0e0e;
-  text-align: center;
-  padding: 100px 50px;
-}
-
-#services h2 {
-  font-size: 2.2rem;
-  margin-bottom: 10px;
-  color: #fc2c2c;
-}
-
-#services p {
-  max-width: 700px;
-  margin: 0 auto 50px;
-  color: #aaa;
-}
-
-.service-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  /* fix 3 columns for desktop */
-  gap: 40px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-@media (max-width: 992px) {
-  .service-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .service-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-.service-item {
-  background: #1a1a1a;
-  padding: 40px 25px;
-  border-radius: 12px;
-  transition: all 0.4s ease;
-  opacity: 0;
-  transform: translateY(50px);
-  border-top: 3px solid transparent;
-}
-
-.service-item.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.service-item:hover {
-  background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
-  border-top: 3px solid #d90429;
-  box-shadow: 0 0 30px rgba(217, 4, 41, 0.4);
-  transform: scale(1.05);
-}
-
-.service-item h3 {
-  color: #f81818;
-  margin-bottom: 10px;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-/* Pricing Section */
-/* ===== Pricing Section Wrapper ===== */
-#pricing {
-  padding-block: 60px;
-  padding-left: 170px;
-  background: #0d0d0d;
+/* ================================
+   HEADER SERVICE SECTION
+=================================*/
+.header-service {
+  width: 100%;
+  padding: 90px 0;
+  background: black;
   color: #fff;
+  position: relative;
   font-family: "Poppins", sans-serif;
 }
 
-/* ===== Header ===== */
-#pricing .header h1 {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 25px;
-  color: #ff2a2a;
-  letter-spacing: 2px;
-  padding-right: 168px;
-}
-
-/* ===== Tabs ===== */
-.sub-header {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 35px;
-  padding-right: 165px;
-}
-
-.category {
-  padding: 12px 25px;
-  border-radius: 20px;
-  border: 1px solid #bb0000d8;
-  cursor: pointer;
-  transition: 0.3s ease;
-  color: #ddd;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-weight: 600;
-}
-
-.category.active {
-  background: #b30303;
-  color: #fff;
-}
-
-.category:hover {
-  background: #b30303;
-  color: #fff;
-}
-
-/* ===== Main Container ===== */
-.price-list-wrapper {
-  max-width: 1100px;
+.hs-container {
+  width: 90%;
+  max-width: 1300px;
   margin: auto;
-  background: #111;
-  padding: 30px;
-  border-radius: 18px;
-  border: 1px solid #ff2a2a33;
-}
-
-/* Price List Container (The main border box) */
-.price-list-container {
-    width: 90%; 
-    max-width: 1000px;
-    border: 2px solid #cc0303; 
-    padding: 20px;
-    display: flex;
-    gap: 20px; 
-}
-
-/* ===== Columns ===== */
-.price-list-container {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
 }
 
-.column {
+/* LEFT TEXT */
+.hs-left {
   flex: 1;
 }
 
-/* ===== Menu Box ===== */
-.menu-item {
-  background: #181818;
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-left: 5px solid #ff2a2a;
-}
-
-.menu-header {
-  display: flex;
-  justify-content: space-between;
+.hs-title {
+  font-size: 2rem;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
-.menu-header h2 {
-  font-size: 18px;
-  color: #ff4d4d;
-  font-weight: 700;
+.hs-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-bottom: 10px;
 }
 
-.price-tag {
-  background: #ff2a2a;
-  padding: 5px 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 14px;
+.hs-desc {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color: rgb(173 173 173 / 65%);
 }
 
-.menu-item p {
-  font-size: 14px;
-  color: #d6d6d6;
-  line-height: 1.55;
+/* LIST */
+.hs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
 }
 
-/* Hide non-acte 
-.price-list-container.hidden {
-  display: none;
+.hs-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 12px;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 900px) {
-  .price-list-container {
-    flex-direction: colu;
-  }
-}
-
-/* === TEAM SECTION === */
-#team {
-  position: relative;
-  background: url('https://images.unsplash.com/photo-1621747650384-6e944e454a54?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170') center/cover no-repeat;
-  background-attachment: scroll;
-  height: 80vh;
+.hs-list .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  color: red;
 }
 
-.team::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+.hs-list h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 3px;
 }
 
-.hero-contentc {
-  position: relative;
-  z-index: 2;
-  max-width: 700px;
-  animation: fadeInUp 1.5s ease forwards;
+.hs-list p {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin: 0;
 }
 
-.hero-contentc h1 {
-  font-size: 2.2rem;
-  color: #fff;
-}
-
-.hero-contentc p {
-  margin: 20px 0;
-  color: #ccc;
-}
-
-.btn-red {
-  display: inline-block;
+/* BUTTON */
+.hs-btn {
   padding: 10px 25px;
   background: #d90429;
-  color: white;
-  text-decoration: none;
   border-radius: 25px;
-  transition: 0.3s;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+  margin-top: 400px;
+  margin-right: 30px;
 }
 
-.btn-red:hover {
+.hs-btn:hover {
   background: #ff1e56;
-  box-shadow: 0 0 15px #d90429;
+  box-shadow: 0 0 10px #d90429;
 }
 
-.scroll-animate {
-  opacity: 0;
-  transform: translateY(60px);
-  transition: 0.9s ease-out;
+/* RIGHT IMAGE */
+.hs-right img {
+  width: 420px;
+  height: auto;
+  border-radius: 10px;
 }
 
-.scroll-animate.show {
-  opacity: 1;
-  transform: translateY(0);
+/* BOTTOM RED LINE */
+.hs-bottom-line {
+  width: 70%;
+  height: 3px;
+  background: #d90429;
+  margin-top: 50px;
+  opacity: 0.4;
+  margin: auto;
+  margin-top: 100px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hs-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hs-right img {
+    width: 90%;
+  }
+
+  .hs-list li {
+    justify-content: center;
+  }
 }
 
 /* === Customer Section (Luxury Style) === */
 .customer-section {
-  background: #111111;
+  background: black;
   color: #fff;
   text-align: center;
-
   padding: 100px 20px;
   position: relative;
 }
@@ -632,7 +562,7 @@ body {
 
 .stat-card {
   background: rgba(20, 20, 20, 0.9);
-  border: 1px solid rgba(212, 55, 55, 0.3);
+  border: 1px solid rgba(160, 160, 160, 0.789);
   padding: 30px 15px;
   border-radius: 10px;
   transition: all 0.3s ease;
@@ -696,110 +626,6 @@ body {
   z-index: 2;
 }
 
-/* === Block Section === */
-.blog-section {
-  background-image: url("https://i.pinimg.com/736x/51/30/08/51300815829d4e15c15d48582be53384.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  height: 500px;
-  padding-top: 35px;
-  color: white;
-  border-top: 1px solid #333;
-  filter: brightness(0.9);
-}
-
-.blog-header {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.blog-header h2 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-  position: relative;
-  display: inline-block;
-}
-
-.blog-header h2::after {
-  content: '';
-  position: absolute;
-  width: 50%;
-  height: 3px;
-  background-color: #c42e2e;
-  bottom: -10px;
-  left: 25%;
-}
-
-.blog-header p {
-  font-size: 1rem;
-  color: #cccccc;
-  max-width: 700px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-.blog-flex {
-  display: flex;
-  justify-content: space-between;
-  margin-inline: 20px;
-}
-
-.blog-item {
-  width: 32%;
-  background-color: #211E1E;
-  padding: 30px;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.blog-item:hover {
-  background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
-  border-top: 3px solid #d90429;
-  box-shadow: 0 0 30px rgba(217, 4, 39, 0.877);
-  transform: scale(1.05);
-}
-
-.blog-date {
-  margin-bottom: 15px;
-}
-
-.blog-date span {
-  color: rgb(189, 2, 2);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.blog-item h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 15px;
-  line-height: 1.4;
-  flex-grow: 1;
-}
-
-.blog-item p {
-  font-size: 0.9rem;
-  color: #cccccc;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.read-more {
-  color: rgb(189, 2, 2);
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s ease;
-  align-self: flex-start;
-}
-
-.read-more:hover {
-  color: #ff0000;
-}
-
 /* === SPONSOR === */
 .sponsor-section {
   width: 100%;
@@ -825,6 +651,7 @@ body {
   transition: 0.3s;
   height: 70px;
   width: 110px;
+  margin-inline: 20px;
 }
 
 .sponsor-item1 img {
@@ -834,6 +661,7 @@ body {
   transition: 0.3s;
   height: 100px;
   width: 150px;
+  margin-inline: 20px;
 }
 
 .sponsor-item2 img {
@@ -841,17 +669,8 @@ body {
   color: #ffffff;
   opacity: 0.7;
   transition: 0.3s;
-  height: 130px;
-  width: 115px;
-}
-
-.sponsor-item3 img {
-  letter-spacing: 1px;
-  color: #ffffff;
-  opacity: 0.7;
-  transition: 0.3s;
-  height: 80px;
-  width: 110px;
+  height: 55px;
+  margin-inline: 20px;
 }
 
 .sponsor-item4 img {
@@ -859,8 +678,10 @@ body {
   color: #ffffff;
   opacity: 0.7;
   transition: 0.3s;
-  height: 50px;
-  width: 100px;
+  height: 100px;
+  width: 200px;
+  margin-inline: 20px;
+  filter: brightness(0) invert(1) opacity(0.85) contrast(0.9);
 }
 
 .sponsor-item:hover {
@@ -869,103 +690,143 @@ body {
   color: #ff3b3b;
 }
 
-/* === GALLERY === */
-.latest-cut-section {
-  background-color: #1a0f0f;
-  color: #fff;
-  padding: 100px 8%;
-  font-family: 'Poppins', sans-serif;
-  position: relative;
-  overflow: hidden;
+/* SECTION GALLERY */
+/* Styling untuk Section Gallery */
+.gallery-section {
+    background-color: #222222; /* Latar belakang gelap seperti contoh */
+    padding: 60px 0; /* Jarak atas dan bawah section */
+    font-family: Arial, sans-serif; /* Ganti dengan font yang Anda gunakan */
 }
 
-.latest-cut-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg,
-      rgba(0, 0, 0, 0.15) 0,
-      rgba(0, 0, 0, 0.15) 3px,
-      transparent 3px,
-      transparent 140px);
-  pointer-events: none;
-  opacity: 0.2;
+/* Header/Judul Gallery */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
 }
 
-.section-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 50px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #fff;
-  position: relative;
-  text-align: center;
+.gallery-title {
+    color: #ffffff; /* Warna teks putih untuk judul */
+    font-size: 2.5em; /* Ukuran judul */
+    letter-spacing: 2px; /* Jarak antar huruf */
+    font-weight: 700; /* Tebal */
+    display: inline-block; /* Agar bisa menerapkan border */
+    padding-bottom: 5px; /* Jarak antara teks dan garis bawah */
 }
 
-.section-title::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 3px;
-  background-color: #e50914;
-  margin-top: 8px;
+.gallery-title .highlight {
+    color: #cc0000; /* Warna merah untuk kata 'GALLERY' */
 }
 
-.gallery-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
-  z-index: 2;
-  position: relative;
+.gallery-title::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, #cc0000 50%, #ffffff 50%); /* Garis bawah merah dan putih */
+    margin-top: 5px;
 }
 
-.gallery-card {
-  background-color: #2b1a1a;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
+/* Grid Gambar */
+.gallery-grid {
+    display: grid;
+    /* Grid 3 kolom dengan lebar kolom yang sama */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px; /* Jarak antar gambar */
+    max-width: 1200px; /* Lebar maksimum grid */
+    margin: 0 auto; /* Tengah-tengah grid */
+    padding: 0 15px; /* Padding di sisi kiri dan kanan pada layar kecil */
 }
 
-.gallery-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.6);
+.grid-item {
+    overflow: hidden; /* Penting agar gambar tidak keluar dari kotak */
+    position: relative;
+    /* Rasio aspek kotak gambar 4:3 */
+    padding-bottom: 75%; /* 3/4 * 100% untuk rasio 4:3 */
+    height: 0;
 }
 
-.gallery-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  transition: transform 0.4s ease;
+/* Gambar di dalam kotak */
+.grid-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Penting untuk mengisi kotak tanpa merusak rasio gambar */
+    display: block;
 }
 
-.gallery-card:hover img {
-  transform: scale(1.05);
+/* Item besar (seperti gambar tengah pada contoh) */
+/* Gambar tengah pada contoh tampak menempati ruang 2 baris atau lebih tinggi.
+   Kita bisa mensimulasikannya dengan membuatnya melebar ke dua kolom pada tata letak yang lebih kompleks,
+   atau hanya membuatnya lebih tinggi. */
+.large-item {
+    /* Untuk meniru tampilan, kita bisa membuatnya lebih tinggi (misal, rasio 2:3) */
+    padding-bottom: 150%; /* 2/3 * 100% ~ 150% (jika kita bayangkan item tinggi mengambil 2 kolom) */
+    /* Atau menggunakan grid-row untuk mencakup 2 baris, tergantung total item.
+       Jika menggunakan 2 baris: grid-row: span 2; */
+    grid-row: span 2; /* Membuat item menempati 2 baris */
 }
 
-.card-content {
-  padding: 20px;
+/* Penyesuaian untuk item besar agar tetap di tengah grid dengan 8 gambar */
+/* Jika Anda memiliki 8 gambar (3 di baris 1, 3 di baris 2, 2 di baris 3), layout contohnya:
+   - Gambar 1, Gambar 2 (Besar), Gambar 3
+   - Gambar 4, Gambar 5 (di bawah Gbr 2), Gambar 6
+   - Gambar 7, Gambar 8 (di bawah Gbr 5), (Kosong)
+
+   Untuk grid 3x3 yang rapi dengan 9 slot:
+   - Slot 1, Slot 2 (Span 2 row), Slot 3
+   - Slot 4, Slot 5 (Tersisa), Slot 6
+   - Slot 7, Slot 8, Slot 9
+
+   Karena item besar di tengah (posisi 2) mencakup 2 baris, item berikutnya (Gbr 3) akan di sebelah kanannya.
+   Gambar 4 akan memulai baris baru. Gambar 5 akan berada tepat di bawah Gambar 2.
+
+   Untuk meniru layout 6 gambar utama di contoh (yang terlihat 3x2 dengan satu item besar di tengah),
+   kita asumsikan layout 2 kolom di kiri-kanan dan item besar di tengah:
+   Item 1, Item 2 (Besar/Tinggi), Item 3
+   Item 4, Item 5 (Di bawah Item 2), Item 6
+   Item 7 (Di bawah Item 4)
+
+   Mari kita gunakan 2 kolom dan item besar 2x1:
+*/
+
+.gallery-grid {
+    /* Layout yang lebih dekat: 2 kolom kecil di kiri, 1 kolom besar di tengah, 1 kolom kecil di kanan */
+    grid-template-columns: repeat(2, 1fr) 1.5fr repeat(2, 1fr);
+    /* Karena ini akan rumit, mari kita kembali ke 3 kolom dan menggunakan grid-area/span */
+    grid-template-columns: repeat(3, 1fr);
+    /* Item besar berada di posisi kedua dan mencakup 2 baris */
 }
 
-.card-content h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #fff;
-  margin-bottom: 10px;
-  transition: color 0.3s ease;
+/* MEDIA QUERIES untuk responsivitas */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
+    }
+    .large-item {
+        grid-column: span 2; /* Item besar mengambil 2 kolom penuh */
+        grid-row: auto; /* Reset baris */
+        padding-bottom: 66.66%; /* Rasio aspek standar (3:2) */
+    }
+    .gallery-title {
+        font-size: 2em;
+    }
 }
 
-.gallery-card:hover h3 {
-  color: #e50914;
-}
-
-.date {
-  color: #ff4747;
-  font-weight: 500;
-  font-size: 0.9rem;
+@media (max-width: 500px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* 1 kolom di ponsel */
+        gap: 10px;
+    }
+    .large-item {
+        grid-column: span 1; /* Item besar 1 kolom penuh */
+        padding-bottom: 75%; /* Rasio aspek standar */
+    }
+    .gallery-section {
+        padding: 40px 0;
+    }
 }
 
 /* === FOOTER === */
@@ -1256,21 +1117,15 @@ html {
   transform: translateX(0);
 }
 
-/* === Efek teks glow merah lembut === */
-.glow-red {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255, 60, 60, 0.8), 0 0 20px rgba(255, 0, 0, 0.4);
-  transition: text-shadow 0.8s ease-in-out;
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text {
+    width: 90%;
+  }
 }
 
-.about-section.show h2.glow-red {
-  text-shadow: 0 0 20px rgba(255, 80, 80, 1), 0 0 40px rgba(255, 0, 0, 0.6);
-}
-
-/* Pastikan tampilan about tetap stabil */
-.about-section h2 {
-  display: inline-block;
-  font-size: 2.2rem;
-  line-height: 1.3;
-  margin-bottom: 1rem;
-}
