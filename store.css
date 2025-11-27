@@ -1,0 +1,740 @@
+:root {
+  --base-font: 'Oswald', sans-serif;
+  --body-font: 'Montserrat', sans-serif;
+
+  --color-bg: #000;
+  --color-text: #fff;
+  --color-accent: #c62828;
+  --color-subtle: #aaa;
+
+  --transition-fast: 0.25s ease;
+  --radius: 8px;
+}
+
+/* === RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #312e2e;
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(20, 0, 0, 0.95);
+  padding: 15px 60px;
+  box-shadow: 0 2px 10px rgba(255, 0, 0, 0.1);
+}
+
+/* 
+.lg {
+  width: 125px;
+  height: 125px;
+  padding-left: 20px;
+} */
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #d80024;
+  padding-left: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #910018;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ======================================= */
+/* 1. Pengaturan Dasar Section */
+/* ======================================= */
+.header-maps-section {
+  /* Latar belakang gelap atau bisa diisi dengan gambar latar (sesuai gambar contoh) */
+  background-color: #333;
+  /* Ganti URL gambar dan sesuaikan path-nya */
+  background-image: url('https://lh3.googleusercontent.com/chat_attachment/AP1Ws4tpO-hfGEASI07G243jL4dYV-lMGhCr7canIq8CVPAUyCDyhQmLrnZobnQs9TqGYJkAdNwB3LdLbC8VMK2RwhEZZlXEEj2KWOj4lxaGP1qT9Y5CPhKncSDs_nkQIV-hbZ64lEXi70k45wE_vya4gu1JhwQ=w512');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* Penting untuk menjaga elemen tetap di dalam section */
+}
+
+/* ======================================= */
+/* 2. Header (Judul) */
+/* ======================================= */
+.maps-header {
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.maps-title-line-1,
+.maps-title-line-2 {
+  color: #B3B3B3;
+  font-size: 50px;
+  /* Ukuran yang sangat besar */
+  font-weight: 800;
+  /* Sangat tebal */
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+  line-height: 1.1;
+  /* Jarak antar baris lebih rapat */
+  /* Untuk meniru efek kasar/shadow dari gambar latar */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  margin-top: 150px;
+}
+
+.maps-title-line-2 {
+  /* Tetap besar, tetapi tidak perlu penyesuaian ukuran lagi jika line-1 sudah besar */
+  margin-top: 15px;
+}
+
+/* KUNCI: Container untuk Garis dan Simbol '&' */
+.title-separator-container {
+  display: flex;
+  align-items: center;
+  /* Menyusun item di tengah vertikal */
+  justify-content: center;
+  margin: 20px auto;
+  /* Jarak atas dan bawah dari judul */
+  max-width: 600px;
+  /* Batasi lebar total garis dan simbol */
+}
+
+/* Simbol '&' */
+.title-ampersand {
+  color: #e3e3e3;
+  font-size: 2.5em;
+  /* Ukuran simbol & */
+  font-weight: 600;
+  margin: 0 15px;
+  /* Jarak antara simbol & dan garis */
+  line-height: 1;
+}
+
+/* Garis Merah */
+.title-separator-line {
+  flex-grow: 1;
+  /* Garis akan mengisi ruang yang tersisa */
+  height: 3px;
+  background-color: #cc0000;
+  /* Warna merah */
+  max-width: 300px;
+  /* Batasi panjang maksimum garis */
+}
+
+/* ======================================= */
+/* 3. Responsif untuk mobile */
+/* ======================================= */
+@media (max-width: 768px) {
+
+  .maps-title-line-1,
+  .maps-title-line-2 {
+    font-size: 2em;
+    letter-spacing: 1px;
+  }
+
+  .title-ampersand {
+    font-size: 1.8em;
+    margin: 0 10px;
+  }
+
+  .title-separator-container {
+    max-width: 80%;
+  }
+}
+
+/* ======================================= */
+/* 3. Kontainer Peta */
+/* ======================================= */
+.maps-container {
+  max-width: 900px;
+  /* Batasi lebar kontainer peta */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.maps-container iframe {
+  /* Mengatur iframe agar selalu responsif dan memenuhi lebar kontainer */
+  width: 100%;
+  height: 450px;
+  /* Tinggi standar untuk peta */
+  border: 0;
+
+  /* Gaya untuk meniru efek gambar contoh */
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  /* Bayangan tebal */
+
+  /* Efek Grayscale pada Maps (opsional, tergantung browser/API maps)
+       Jika peta API tidak mendukung, ini hanya diterapkan pada iframe itu sendiri. */
+  filter: grayscale(100%) contrast(1.2);
+  opacity: 0.9;
+  /* Sedikit transparan/gelap */
+}
+
+/* ======================================= */
+/* 4. Responsif */
+/* ======================================= */
+@media (max-width: 768px) {
+  .header-maps-section {
+    padding: 60px 0;
+  }
+
+  .maps-title-line-1,
+  .maps-title-line-2 {
+    font-size: 2em;
+  }
+
+  .maps-title-line-2 {
+    font-size: 2.2em;
+  }
+
+  .maps-container iframe {
+    height: 350px;
+    /* Kurangi tinggi peta di mobile */
+  }
+}
+
+/* ======================================= */
+/* 1. Pengaturan Dasar Section */
+/* ======================================= */
+.head-store-section {
+  background-color: #403e3e;
+  /* Latar belakang gelap luar kartu */
+  padding: 80px 0;
+  font-family: 'Arial', sans-serif;
+  /* Ganti dengan font yang Anda gunakan */
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ======================================= */
+/* 2. Header (Judul) */
+/* ======================================= */
+.head-store-header {
+  margin-bottom: 50px;
+  padding: 0 20px;
+}
+
+.head-store-title {
+  color: #B3B3B3;
+  font-size: 2em;
+  font-weight: 800;
+  /* Font sangat tebal */
+  letter-spacing: 2px;
+  margin: 20px;
+  line-height: 1.2;
+}
+
+/* Garis Merah di Bawah Judul */
+.title-underline {
+  width: 200px;
+  height: 3px;
+  background-color: #cc0000;
+  /* Warna merah */
+  margin: 10px auto 0;
+}
+
+/* ======================================= */
+/* 3. Kartu Kontainer Utama */
+/* ======================================= */
+.head-store-card-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.head-store-card {
+  background-color: #312f2f;
+  /* Warna latar belakang kartu, sedikit lebih gelap */
+  border-radius: 15px;
+  /* Sudut membulat */
+  padding: 30px;
+  display: flex;
+  /* Menggunakan Flexbox untuk menata gambar dan detail */
+  gap: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  text-align: left;
+}
+
+/* ======================================= */
+/* 4. Area Kiri (Foto Toko) */
+/* ======================================= */
+.store-image-area {
+  /* Agar foto mengambil ruang yang spesifik dan tidak menyusut */
+  flex: 0 0 45%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.store-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================= */
+/* 5. Area Kanan (Detail dan Peta) */
+/* ======================================= */
+.store-details-area {
+  flex: 1;
+  /* Mengisi sisa ruang */
+  display: flex;
+  flex-direction: column;
+  /* Mengatur item secara vertikal */
+  justify-content: space-between;
+  /* Untuk memisahkan kontak dan peta */
+}
+
+/* Detail Kontak */
+.contact-info {
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.contact-item {
+  color: #cccccc;
+  font-size: 16px;
+  margin: 40px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.contact-item i {
+  color: #cc0000;
+  /* Warna ikon merah */
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+/* Peta Google Maps */
+.store-map {
+  width: 100%;
+  /* Peta memiliki margin atas agar ada jarak dari detail kontak */
+  margin-top: 15px;
+}
+
+.store-map iframe {
+  width: 100%;
+  height: 250px;
+  /* Atur tinggi peta agar sesuai dengan proporsi gambar contoh */
+  border-radius: 8px;
+  filter: grayscale(100%) brightness(80%);
+  /* Efek Grayscale dan sedikit gelap */
+  opacity: 0.9;
+}
+
+/* ======================================= */
+/* 6. Responsif */
+/* ======================================= */
+@media (max-width: 900px) {
+  .head-store-card {
+    flex-direction: column;
+    /* Ubah tata letak menjadi vertikal di tablet/mobile */
+    gap: 20px;
+  }
+
+  .store-image-area {
+    flex: 0 0 auto;
+    height: 300px;
+    /* Beri tinggi tetap di mobile */
+  }
+
+  .store-map iframe {
+    height: 200px;
+    /* Kurangi tinggi peta di mobile */
+  }
+}
+
+/* ===== BRANCHES SECTION ===== */
+.branches-section {
+  background: #403e3e;
+  padding: 60px 5%;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.branches-title {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #cfcfcf;
+  margin-bottom: 40px;
+}
+
+.garis-merah {
+  width: 200px;
+  height: 3px;
+  background-color: #cc0000;
+  /* Warna merah */
+  margin-bottom: 50px;
+  margin-inline: auto;
+}
+
+/* WRAPPER */
+.branches-wrapper {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ROW ATAS — 2 BESAR */
+.branches-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+/* ROW BAWAH — 3 KECIL */
+.branches-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.branch-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.branch-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* filter: grayscale(20%); */
+  transition: 0.4s ease;
+}
+
+/* Efek hover */
+.branch-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.6);
+}
+
+/* Overlay teks */
+.branch-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 10px;
+}
+
+.branch-overlay h3 {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.branch-overlay p {
+  font-size: 13px;
+  margin-top: 5px;
+  opacity: 0.8;
+}
+
+/* UKURAN KHUSUS */
+.branch-card.large {
+  height: 260px;
+}
+
+.branch-card.small {
+  height: 180px;
+}
+
+/* ANIMATION DEFAULT STATE */
+.branch-item {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: 0.6s ease;
+}
+
+/* WHEN VISIBLE */
+.branch-item.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .branches-top {
+    grid-template-columns: 1fr;
+  }
+
+  .branches-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === FOOTER === */
+.footer {
+  position: relative;
+  background: #2e2c2c;
+  color: #dcdcdc;
+  padding: 80px 8% 40px;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 50px;
+  justify-content: space-between;
+}
+
+.footer-column h3 {
+  color: #ff2c2c;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #dcdcdc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #ff2c2c;
+  padding-left: 5px;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ff2c2c;
+  margin-bottom: 10px;
+}
+
+.footer-logo span {
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.footer-column p {
+  font-size: 0.95rem;
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  color: #ff2c2c;
+  margin-right: 12px;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.support-info li {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+
+.support-info i {
+  color: #ff2c2c;
+  font-size: 1rem;
+  min-width: 20px;
+}
+
+.apps i {
+  color: #ff2c2c;
+  font-size: 1.1rem;
+}
+
+/* Bottom Footer */
+.footer-bottom {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 0, 0, 0.2);
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* === Running Light Effect === */
+.footer-light {
+  position: absolute;
+  bottom: 0;
+  left: -200px;
+  width: 300px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff0000, transparent);
+  animation: footerLightRun 4s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes footerLightRun {
+  from {
+    left: -200px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+
+  .footer-column h3 {
+    margin-top: 20px;
+  }
+
+  .support-info li {
+    justify-content: center;
+  }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 30px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .about-section {
+    flex-direction: column;
+    padding: 80px 30px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    padding: 40px 30px;
+    gap: 40px;
+  }
+}

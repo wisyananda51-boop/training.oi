@@ -7,7 +7,7 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  background-color: #0d0d0d;
+  background-color: #312e2e;
   color: #fff;
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -34,6 +34,7 @@ body {
   padding: 15px 60px;
   box-shadow: 0 2px 10px rgba(255, 0, 0, 0.1);
 }
+
 /* 
 .lg {
   width: 125px;
@@ -160,9 +161,9 @@ body {
   inset: 0;
   background: url('unnamed\ \(2\).png') center/cover no-repeat;
   filter: brightness(0.6);
-  
+
   /* Zoom lebih besar dari kotaknya */
-  transform: scale(1.25);  
+  transform: scale(1.25);
 }
 
 .about-card-overlay {
@@ -170,7 +171,8 @@ body {
   z-index: 2;
   height: 80%;
   padding: 35px;
-  background: rgba(200, 0, 0, 0.78);   /* warna merah transparan */
+  background: rgba(200, 0, 0, 0.78);
+  /* warna merah transparan */
   /* backdrop-filter: blur(2px);
   color: white; */
   margin-inline: 40px;
@@ -206,7 +208,7 @@ body {
 .divider {
   width: 100%;
   height: 1px;
-  background: rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.3);
   margin: 25px 0;
 }
 
@@ -267,7 +269,7 @@ body {
 
 .service-section {
   width: 100%;
-  background: #111; 
+  background: #111;
   padding: 60px 0 80px;
   color: #fff;
   position: relative;
@@ -691,149 +693,359 @@ body {
 }
 
 /* SECTION GALLERY */
-/* Styling untuk Section Gallery */
-.gallery-section {
-    background-color: #222222; /* Latar belakang gelap seperti contoh */
-    padding: 60px 0; /* Jarak atas dan bawah section */
-    font-family: Arial, sans-serif; /* Ganti dengan font yang Anda gunakan */
-}
-
-/* Header/Judul Gallery */
-.gallery-header {
-    text-align: center;
-    margin-bottom: 40px;
-    padding: 0 20px;
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 150px;
+  gap: 16px 18px;
+  margin-top: 50px;
 }
 
 .gallery-title {
-    color: #ffffff; /* Warna teks putih untuk judul */
-    font-size: 2.5em; /* Ukuran judul */
-    letter-spacing: 2px; /* Jarak antar huruf */
-    font-weight: 700; /* Tebal */
-    display: inline-block; /* Agar bisa menerapkan border */
-    padding-bottom: 5px; /* Jarak antara teks dan garis bawah */
-}
-
-.gallery-title .highlight {
-    color: #cc0000; /* Warna merah untuk kata 'GALLERY' */
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 40px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
 }
 
 .gallery-title::after {
-    content: '';
-    display: block;
-    width: 100%;
+  content: "";
+  width: 180px;
+  height: 2px;
+  background: #8f0000;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  border-radius: 2px;
+  top: 50px;
+}
+
+.gallery-title span {
+  color: #e63939;
+  margin-left: 4px;
+}
+
+.tile {
+  background: var(--card);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, filter .35s;
+  cursor: pointer;
+  display: block;
+}
+
+.tile:focus {
+  outline: 3px solid rgba(212, 56, 56, 0.18);
+  outline-offset: 3px;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease, filter .35s ease;
+}
+
+.tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.tile:hover img {
+  transform: scale(1.04);
+  filter: contrast(1.02) saturate(1.05);
+}
+
+/* Mosaic Layout */
+.t1 {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  margin-left: 100px;
+}
+
+.t2 {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+}
+
+.t3 {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  margin-right: 100px;
+}
+
+.t4 {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  margin-left: 100px;
+}
+
+.t5 {
+  grid-column: 3 / 4;
+  grid-row: 2 / 5;
+  margin-bottom: 100px;
+  margin-right: 100px;
+}
+
+.t6 {
+  grid-column: 1 / 2;
+  grid-row: 3 / 5;
+  margin-bottom: 100px;
+  margin-left: 100px;
+}
+
+.t7 {
+  grid-column: 2 / 3;
+  grid-row: 3 / 5;
+  margin-bottom: 100px;
+}
+
+.t2 img {
+  transform-origin: center top;
+}
+
+.t5 img {
+  transform-origin: center top;
+}
+
+@media (max-width:880px) {
+  .wrap {
+    width: 720px;
+  }
+
+  .gallery {
+    grid-auto-rows: 130px;
+  }
+}
+
+@media (max-width:640px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+  }
+
+  .t2 {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+
+  .t5 {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+  }
+
+  .t3 {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+
+  .t8 {
+    display: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ======================================= */
+/* 1. Pengaturan Dasar Section */
+/* ======================================= */
+.testimonial-section {
+    background-color: #312e2e; 
+    padding: 80px 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ======================================= */
+/* 2. Header (Judul) */
+/* ======================================= */
+.testimonial-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.testimonial-title {
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: inline-block;
+}
+
+.testimonial-title .highlight {
+    color: #cc0000; 
+}
+
+.testimonial-header .underline {
+    width: 25%; 
     height: 3px;
-    background: linear-gradient(to right, #cc0000 50%, #ffffff 50%); /* Garis bawah merah dan putih */
-    margin-top: 5px;
+    background-color: #cc0000;
+    margin: 5px auto 0;
 }
 
-/* Grid Gambar */
-.gallery-grid {
-    display: grid;
-    /* Grid 3 kolom dengan lebar kolom yang sama */
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px; /* Jarak antar gambar */
-    max-width: 1200px; /* Lebar maksimum grid */
-    margin: 0 auto; /* Tengah-tengah grid */
-    padding: 0 15px; /* Padding di sisi kiri dan kanan pada layar kecil */
-}
-
-.grid-item {
-    overflow: hidden; /* Penting agar gambar tidak keluar dari kotak */
+/* ======================================= */
+/* 3. Carousel/Slider Container (Tata Letak) */
+/* ======================================= */
+.testimonial-carousel-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px; 
+    display: flex;
+    align-items: center; 
     position: relative;
-    /* Rasio aspek kotak gambar 4:3 */
-    padding-bottom: 75%; /* 3/4 * 100% untuk rasio 4:3 */
-    height: 0;
 }
 
-/* Gambar di dalam kotak */
-.grid-item img {
-    position: absolute;
-    top: 0;
-    left: 0;
+.testimonial-wrapper {
+    display: flex;
+    overflow-x: hidden; 
+    scroll-behavior: smooth;
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Penting untuk mengisi kotak tanpa merusak rasio gambar */
-    display: block;
 }
 
-/* Item besar (seperti gambar tengah pada contoh) */
-/* Gambar tengah pada contoh tampak menempati ruang 2 baris atau lebih tinggi.
-   Kita bisa mensimulasikannya dengan membuatnya melebar ke dua kolom pada tata letak yang lebih kompleks,
-   atau hanya membuatnya lebih tinggi. */
-.large-item {
-    /* Untuk meniru tampilan, kita bisa membuatnya lebih tinggi (misal, rasio 2:3) */
-    padding-bottom: 150%; /* 2/3 * 100% ~ 150% (jika kita bayangkan item tinggi mengambil 2 kolom) */
-    /* Atau menggunakan grid-row untuk mencakup 2 baris, tergantung total item.
-       Jika menggunakan 2 baris: grid-row: span 2; */
-    grid-row: span 2; /* Membuat item menempati 2 baris */
+/* ======================================= */
+/* 4. Kartu Testimoni (Card) */
+/* ======================================= */
+.testimonial-card {
+    flex: 0 0 100%;
+    margin: 0 80px;
+    margin: 0;
+    margin-right: 30px;
+    padding: 30px;
+    background-color: #1D1818; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    height: auto; 
 }
 
-/* Penyesuaian untuk item besar agar tetap di tengah grid dengan 8 gambar */
-/* Jika Anda memiliki 8 gambar (3 di baris 1, 3 di baris 2, 2 di baris 3), layout contohnya:
-   - Gambar 1, Gambar 2 (Besar), Gambar 3
-   - Gambar 4, Gambar 5 (di bawah Gbr 2), Gambar 6
-   - Gambar 7, Gambar 8 (di bawah Gbr 5), (Kosong)
-
-   Untuk grid 3x3 yang rapi dengan 9 slot:
-   - Slot 1, Slot 2 (Span 2 row), Slot 3
-   - Slot 4, Slot 5 (Tersisa), Slot 6
-   - Slot 7, Slot 8, Slot 9
-
-   Karena item besar di tengah (posisi 2) mencakup 2 baris, item berikutnya (Gbr 3) akan di sebelah kanannya.
-   Gambar 4 akan memulai baris baru. Gambar 5 akan berada tepat di bawah Gambar 2.
-
-   Untuk meniru layout 6 gambar utama di contoh (yang terlihat 3x2 dengan satu item besar di tengah),
-   kita asumsikan layout 2 kolom di kiri-kanan dan item besar di tengah:
-   Item 1, Item 2 (Besar/Tinggi), Item 3
-   Item 4, Item 5 (Di bawah Item 2), Item 6
-   Item 7 (Di bawah Item 4)
-
-   Mari kita gunakan 2 kolom dan item besar 2x1:
-*/
-
-.gallery-grid {
-    /* Layout yang lebih dekat: 2 kolom kecil di kiri, 1 kolom besar di tengah, 1 kolom kecil di kanan */
-    grid-template-columns: repeat(2, 1fr) 1.5fr repeat(2, 1fr);
-    /* Karena ini akan rumit, mari kita kembali ke 3 kolom dan menggunakan grid-area/span */
-    grid-template-columns: repeat(3, 1fr);
-    /* Item besar berada di posisi kedua dan mencakup 2 baris */
+.quote-icon {
+    font-size: 5rem;
+    padding-top: 30px;
+    color: #cc0000;
+    display: block; 
+    line-height: 0;
 }
 
-/* MEDIA QUERIES untuk responsivitas */
-@media (max-width: 900px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
-    }
-    .large-item {
-        grid-column: span 2; /* Item besar mengambil 2 kolom penuh */
-        grid-row: auto; /* Reset baris */
-        padding-bottom: 66.66%; /* Rasio aspek standar (3:2) */
-    }
-    .gallery-title {
-        font-size: 2em;
+.testimonial-text {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    margin-inline: 170px;
+}
+
+.testimonial-text .highlight-text {
+    color: #cc0000; 
+}
+
+.author-details {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgb(227 6 6 / 58%); 
+    padding-top: 15px;
+    justify-content: center;
+}
+
+.author-image img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.author-info {
+    line-height: 1.2;
+}
+
+.author-name {
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.author-handle {
+    color: #aaa; 
+    margin: 0;
+    font-size: 0.8em;
+}
+
+/* ======================================= */
+/* 5. Tombol Navigasi (Panah) */
+/* ======================================= */
+.nav-button {
+    background-color: #cc0000; 
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5em;
+    cursor: pointer;
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s;
+}
+
+.prev-button {
+    left: 0;
+}
+
+.next-button {
+    right: 0;
+}
+
+.nav-button:hover {
+    background-color: #ff3333;
+}
+
+
+/* ======================================= */
+/* 6. Responsif */
+/* ======================================= */
+@media (max-width: 992px) {
+    .testimonial-card {
+        flex: 0 0 calc(50% - 20px); 
     }
 }
 
-@media (max-width: 500px) {
-    .gallery-grid {
-        grid-template-columns: 1fr; /* 1 kolom di ponsel */
-        gap: 10px;
+@media (max-width: 768px) {
+    
+    .testimonial-card {
+        flex: 0 0 100%;
+        margin: 0;
+        margin-right: 20px;
     }
-    .large-item {
-        grid-column: span 1; /* Item besar 1 kolom penuh */
-        padding-bottom: 75%; /* Rasio aspek standar */
+    .testimonial-carousel-container {
+        padding: 0 15px;
     }
-    .gallery-section {
-        padding: 40px 0;
-    }
+    .prev-button { left: -5px; }
+    .next-button { right: -5px; }
 }
 
 /* === FOOTER === */
 /* === FOOTER (Dark Red Elegant Theme) === */
 .footer {
   position: relative;
-  background: #0a0a0a;
+  background: #312e2e;
   color: #dcdcdc;
   padding: 80px 8% 40px;
   font-family: "Poppins", sans-serif;
@@ -932,7 +1144,7 @@ body {
 .footer-bottom {
   text-align: center;
   padding-top: 40px;
-  border-top: 1px solid rgba(255, 0, 0, 0.2);
+  border-top: 1px solid rgb(255 3 3 / 69%);
   font-size: 0.9rem;
   color: #888;
 }
@@ -1047,74 +1259,9 @@ body {
   }
 }
 
-.about-left,
-.about-right,
-.service-item,
-.gallery-card,
-.hero-contentc {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 1s ease;
-}
-
-.about-left.show,
-.about-right.show,
-.service-item.show,
-.gallery-card.show,
-.hero-contentc.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-.nav-links a.active {
-  color: #ff3b3b;
-  font-weight: 600;
-  position: relative;
-}
-
-.nav-links a.active::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background: #ff3b3b;
-  border-radius: 50%;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.about-section.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Tambahan efek fade in */
-.about-section.show h2 {
-  opacity: 1;
-  transform: translateY(0);
-  transition: all 0.8s ease;
-}
-
 /* === Scroll smooth === */
 html {
   scroll-behavior: smooth;
-}
-
-/* === Efek muncul halus dari kiri === */
-.fade-in-left {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: all 0.8s ease-out;
-}
-
-.fade-in-left.show {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 /* RESPONSIVE */
@@ -1128,4 +1275,3 @@ html {
     width: 90%;
   }
 }
-

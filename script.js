@@ -36,94 +36,6 @@ window.addEventListener("scroll", () => {
   });
 });
 
-// === Reveal animation on scroll ===
-const revealElements = document.querySelectorAll(
-  ".about-left, .about-right, .service-item, .gallery-card, .hero-contentc"
-);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add("show");
-        }, index * 150); // staggered delay
-      }
-    });
-  },
-  { threshold: 0.2 }
-);
-
-revealElements.forEach(el => observer.observe(el));
-
-// ---------------------------
-// Safe IntersectionObserver + Parallax (only when visible)
-// ---------------------------
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Single observer for reveal animations (keamanan: no duplicate vars)
-  const revealSelector = ".about-left, .about-right, .service-item, .gallery-card, .hero-contentc, .team";
-  const revealEls = document.querySelectorAll(revealSelector);
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        // stagger small delay for nicer effect
-        setTimeout(() => entry.target.classList.add("show"), index * 80);
-      }
-    });
-  }, { threshold: 0.18 });
-
-  revealEls.forEach(el => revealObserver.observe(el));
-
-  // Parallax only for team when visible
-  const teamEl = document.getElementById("team");
-  let teamVisible = false;
-  if (teamEl) {
-    const teamObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        teamVisible = entry.isIntersecting;
-        // when it first becomes visible, ensure it has show class
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    }, { threshold: 0.15 });
-
-    teamObserver.observe(teamEl);
-  }
-
-  // Throttled scroll handler for parallax (lightweight)
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (teamEl && teamVisible) {
-          // compute parallax offset relative to section top
-          const rect = teamEl.getBoundingClientRect();
-          // rect.top is distance from viewport top; we want small movement
-          const offset = Math.round((window.innerHeight - rect.top) * 0.12); // tweak multiplier 0.12
-          teamEl.style.backgroundPosition = `center ${offset}px`;
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-});
-
-// SHOW ABOUT WHEN SCROLL
-const aboutSection = document.querySelector(".about-section");
-
-function showAbout() {
-  const pos = aboutSection.getBoundingClientRect().top;
-  if (pos < window.innerHeight - 150) {
-    aboutSection.classList.add("show");
-  }
-}
-
-window.addEventListener("scroll", showAbout);
-window.addEventListener("load", showAbout);
-
 // === Counter Animation saat Scroll ===
 document.addEventListener("DOMContentLoaded", () => {
   const counters = document.querySelectorAll(".stat-number");
@@ -162,31 +74,86 @@ document.addEventListener("DOMContentLoaded", () => {
   observer.observe(section);
 });
 
-const teamSection = document.querySelector(".team-section");
+// 1. Ambil elemen-elemen penting dari HTML
+const wrapper = document.querySelector('.testimonial-wrapper');
+const prevButton = document.querySelector('.prev-button');
+const nextButton = document.querySelector('.next-button');
 
-const teamObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
+// Variabel untuk menyimpan lebar pergeseran (lebar satu kartu + margin)
+let cardWidth;
+
+// Fungsi untuk menghitung lebar kartu yang benar (harus dipanggil setelah DOM selesai dimuat)
+function calculateCardWidth() {
+    // Ambil kartu pertama untuk mendapatkan dimensinya
+    const firstCard = wrapper.querySelector('.testimonial-card');
+    if (firstCard) {
+        // Ambil lebar kartu (offsetWidth) dan tambahkan margin horizontal (20px total margin: 10px kiri, 10px kanan)
+        cardWidth = firstCard.offsetWidth + 20; 
     }
-  });
-}, { threshold: 0.2 });
+}
 
-teamObserver.observe(teamSection);
+// Panggil sekali saat halaman dimuat dan saat jendela diubah ukurannya
+window.addEventListener('load', calculateCardWidth);
+window.addEventListener('resize', calculateCardWidth);
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sections = document.querySelectorAll('.fade-section');
 
-  function checkSections() {
-    const trigger = window.innerHeight - 100;
-    sections.forEach(sec => {
-      const top = sec.getBoundingClientRect().top;
-      if (top < trigger) {
-        sec.classList.add('show');
-      }
+// 2. Fungsionalitas Tombol Panah
+// Geser ke kartu berikutnya (kanan)
+nextButton.addEventListener('click', () => {
+    // Menggunakan scrollBy untuk menggeser sejauh lebar satu kartu
+    wrapper.scrollBy({
+        left: cardWidth,
+        behavior: 'smooth' // Membuat animasi geser lebih halus
     });
-  }
-
-  window.addEventListener('scroll', checkSections);
-  checkSections();
 });
+
+// Geser ke kartu sebelumnya (kiri)
+prevButton.addEventListener('click', () => {
+    // Menggunakan scrollBy untuk menggeser mundur
+    wrapper.scrollBy({
+        left: -cardWidth,
+        behavior: 'smooth'
+    });
+});
+
+
+// 3. Fungsionalitas Geser Otomatis (Opsional)
+
+const intervalTime = 5000; // Geser setiap 5 detik (5000 milidetik)
+let scrollInterval = setInterval(autoScroll, intervalTime);
+
+function autoScroll() {
+    // Periksa apakah sudah mencapai akhir konten
+    if (wrapper.scrollLeft + wrapper.clientWidth >= wrapper.scrollWidth) {
+        // Jika sudah di akhir, geser kembali ke awal secara instan (tanpa animasi)
+        wrapper.scrollTo({
+            left: 0,
+            behavior: 'instant' 
+        });
+    } else {
+        // Jika belum di akhir, geser ke kartu berikutnya
+        wrapper.scrollBy({
+            left: cardWidth,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Tambahan: Hentikan geser otomatis saat pengguna berinteraksi (hover)
+wrapper.addEventListener('mouseenter', () => {
+    clearInterval(scrollInterval);
+});
+
+// Lanjutkan geser otomatis saat pengguna menjauhkan kursor
+wrapper.addEventListener('mouseleave', () => {
+    scrollInterval = setInterval(autoScroll, intervalTime);
+});
+
+const margin = 30; // <--- Nilai margin HARUS SESUAI dengan margin-right di CSS (30px)
+
+function calculateCardWidth() {
+    const firstCard = wrapper.querySelector('.testimonial-card');
+    if (firstCard) {
+        // Lebar pergeseran adalah lebar kartu penuh ditambah margin kanan
+        cardWidth = firstCard.offsetWidth + margin;
+      }}
